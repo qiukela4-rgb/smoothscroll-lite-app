@@ -1,6 +1,6 @@
 # SmoothScroll Lite
 
-![version](https://img.shields.io/badge/version-1.3.21-blue) ![release](https://img.shields.io/github/v/release/qiukela4-rgb/smoothscroll-lite-app) ![platform](https://img.shields.io/badge/platform-Windows-lightgrey)
+![version](https://img.shields.io/badge/version-2.1.3-blue) ![release](https://img.shields.io/github/v/release/qiukela4-rgb/smoothscroll-lite-app) ![platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
 Windows 滚轮平滑引擎：把鼠标滚轮刻度拆成亚格脉冲，按 200Hz 节拍投递，
 让各类桌面应用得到连续、可调的滚动手感。单文件绿色版，双击即用，托盘常驻。
@@ -8,13 +8,16 @@ Windows 滚轮平滑引擎：把鼠标滚轮刻度拆成亚格脉冲，按 200Hz
 作者：**nian**（[GitHub @qiukela4-rgb](https://github.com/qiukela4-rgb)）。
 源码私有维护，本仓库只提供下载、说明与版本记录。
 
+> **v2.1.3 为 Rust 重写版**：单文件约 8.1 MB，原生 200Hz 高精度节拍，启动更快、内存更省；
+> 配置与 Python 版 1.3.x 完全兼容，可直接覆盖升级。
+
 ## 参考项目
 
 - [quangtruong2003/SmoothScroll](https://github.com/quangtruong2003/SmoothScroll) —— 新版 SmoothScroll（1.37.2）的公开项目页。本项目的界面形态与能力设计参考了它的 120Hz 缓动引擎、按应用配置、托盘面板、全局热键与游戏避让；其桌面端源码同样私有维护。
 
 ## 下载
 
-- [v1.3.21 单文件 exe](https://github.com/qiukela4-rgb/smoothscroll-lite-app/releases/download/v1.3.21/SmoothScroll-Lite-v1.3.21.exe)
+- [v2.1.3 单文件 exe（Rust 重写版）](https://github.com/qiukela4-rgb/smoothscroll-lite-app/releases/download/v2.1.3/SmoothScroll.Lite.exe)
 - [全部发布版本](https://github.com/qiukela4-rgb/smoothscroll-lite-app/releases)
 
 ## 主要功能
@@ -23,7 +26,7 @@ Windows 滚轮平滑引擎：把鼠标滚轮刻度拆成亚格脉冲，按 200Hz
 - 步长、动画时长、加速上限、脉冲频率实时生效；最大速度、尾首比例、整格 / 亚格 / 原生输出模式。
 - 按应用独立参数、高 DPI 折算、游戏模式避让、Windows 自带平滑应用避让。
 - Office 文档整格优化：Word / Excel / PowerPoint 等只认整格滚轮，默认立即整格投递（零延迟跟手），可按投递间隔拆成多步小滚，可切原生不接管或带动画，倍数 1.0–8.0 可调。
-- 全局快捷键开关平滑；托盘左键双击打开设置，右键自绘面板。
+- 全局快捷键开关平滑；托盘左键双击打开设置，右键弹出液态玻璃自绘面板（开关带波动过渡，点击外部 / Esc / 超时关闭）。
 - 设置页含滚动 / 高级 / 游戏模式 / 应用 / 行为 / 关于六页，配置可导入导出。
 
 ## 在线更新
@@ -37,3 +40,8 @@ Windows 滚轮平滑引擎：把鼠标滚轮刻度拆成亚格脉冲，按 200Hz
 双击 exe 后托盘出现图标并弹出设置窗口。关闭窗口只是收进托盘；真正退出走托盘菜单或设置页「退出」。
 配置保存在 `%APPDATA%\SmoothScrollLite\config.json`。
 本程序与同名平滑滚动工具不能同时开启（两个低层鼠标钩子会互抢事件），启动时会清理冲突进程。
+
+## 版本记录
+
+- **v2.1.3（Rust 重写版）**：完整移植 Python v1.3.21 功能；修复托盘面板关闭事件洪泛，以及右键托盘后面板失焦即消失（闪退）的问题。
+- v1.3.21：修复前台跟踪冻结与 ctypes 回调崩溃防护。
